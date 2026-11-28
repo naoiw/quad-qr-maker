@@ -32,3 +32,10 @@ mainを本番とし、短命ブランチからPRを作成します。共通CIは
 - 印刷・スマホカメラでの読み取り結果を確認する。合成画像のZXing-WASM検証とは区別する。
 
 実機・公開後の動作確認は未実施のものを成功と記録しません。
+
+## Educationの確認
+
+- Maker / Education間のナビゲーション、/quad-qr-maker/education/ の直リンクとリロードを確認する。
+- Pagesの成果物に education/index.html と関連アセットが含まれることを確認する。
+- 角の切替、ガウス消去の演習、現行/全Version表、スマホ横スクロール・ダークモードを確認する。
+- 計算量の式は tests/education.test.mjs で検証する。現行生成テストを維持する。

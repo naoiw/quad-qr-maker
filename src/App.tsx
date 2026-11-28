@@ -1,4 +1,5 @@
 import { useRef, useState, useEffect } from "react";
+import SiteLayout from "./components/SiteLayout";
 import { CORNERS, COVER, QUIET, VERSIONS, covered, type Corner, type Texts, type Version } from "./lib/quad";
 import type { GenerationResult } from "./lib/verify";
 
@@ -83,18 +84,7 @@ export default function App() {
   }
 
   return (
-    <div className="page">
-      <header className="site-header">
-        <h1 className="site-brand">
-          <span className="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
-              <path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z" stroke="currentColor" strokeWidth="2" />
-              <path d="M6 6h1v1H6z M17 6h1v1h-1z M6 17h1v1H6z M17 17h1v1h-1z" fill="currentColor" />
-            </svg>
-          </span>QUAD QR MAKER
-        </h1>
-        <span className="header-caption">EXPERIMENTAL QR GENERATOR</span>
-      </header>
+    <SiteLayout current="maker">
       <main className="main-content">
         <p className="notice">4隅に位置検出パターンを持つ実験的なQRコードです。隠す角で読み取れる文字列が変わります。通常のQR規格には準拠せず、全端末での読み取りを保証するものではありません。</p>
         <div className="maker-grid">
@@ -133,7 +123,6 @@ export default function App() {
           </section>
         </div>
       </main>
-      <footer className="site-footer"><span>QUAD QR MAKER</span><a href="https://github.com/naoiw/quad-qr-maker" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
-    </div>
+    </SiteLayout>
   );
 }

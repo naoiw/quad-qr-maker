@@ -18,3 +18,7 @@ Qiitaの参考記事と公開デモの原理に基づく独立した実装。QR 
 通常の規格外のシンボルであり、合成画像での検証は実カメラの読み取りを保証しません。覆う位置や紙、照明、デコーダの種類、印刷解像度によって読み取り可否が変わります。
 
 ZXingのWASMはViteのローカルアセットとして同梱し、CDNへの接続を必要としません。
+
+## Education
+
+MakerとEducationはViteの2つのHTMLエントリ。共通SiteLayoutを使用し、Pagesのbaseに合わせて移動する。ページ遷移時にMakerの入力・生成状態は保持しない。src/education/complexity.ts は現行PARAMETERSを参照し、全40VersionのRSパラメータから1回の消去の理論上限を計算する。M=32Be, N≤s²+32Bt, W=ceil((N+1)/32)。XOR上限=M×min(M,N)×W、ピボット行メモリ=min(M,N)×W×4 bytes。実測・生成容量とは区別する。生成処理は変更しない。

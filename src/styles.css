@@ -68,7 +68,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   color: var(--accent);
   background: var(--brand-bg);
 }
-.header-caption { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .1em; }
+.site-nav { display: flex; align-items: center; gap: 4px; flex: none; }
+.site-nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 8px; font-size: 13px; font-weight: 650; text-decoration: none; color: var(--muted); }
+.site-nav a[aria-current="page"], .site-nav a:hover { background: var(--brand-bg); color: var(--accent); }
 .main-content { flex: 1; min-width: 0; padding: 38px 0 60px; }
 .panel { border: 1px solid var(--border); border-radius: 12px; padding: 24px; background: var(--surface); }
 .panel p { color: var(--muted); }
@@ -124,7 +126,12 @@ textarea { resize: vertical; overflow-wrap: anywhere; }
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) { .maker-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; } }
 @media (max-width: 899.98px), (hover: none), (pointer: coarse), (pointer: none) {
   :root { --chrome-gutter: 12px; --chrome-header-height: 52px; }
-  .header-caption { display: none; }
+  .site-header { gap: 8px; }
+  .site-brand { gap: 6px; font-size: 13px; }
+  .brand-mark { width: 30px; height: 30px; }
+  .brand-mark svg { width: 21px; height: 21px; }
+  .site-nav { gap: 2px; }
+  .site-nav a { min-height: 36px; padding: 0 7px; font-size: 12px; }
   .site-footer { min-height: 36px; padding: 8px 0; }
   .main-content { padding: 12px 0 24px; }
   .panel { padding: 12px; }

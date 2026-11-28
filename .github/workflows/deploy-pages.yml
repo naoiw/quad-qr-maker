@@ -1,0 +1,18 @@
+name: Deploy GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  pages:
+    uses: naoiw/.github/.github/workflows/reusable-vite-pages.yml@00047e65d7e53551e2644df02d2f22743ea2c471
+    with:
+      package-manager: pnpm
+      node-version: "26"
+      pnpm-version: "9.14.2"
+      publish-preview: false

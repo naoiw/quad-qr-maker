@@ -13,7 +13,7 @@ export interface SymbolMatrix {
 }
 
 // Total codewords, parity words per block, number of blocks (level L).
-const PARAMETERS: Record<Version, readonly [number, number, number]> = {
+export const PARAMETERS: Record<Version, readonly [number, number, number]> = {
   5: [134, 26, 1], 6: [172, 18, 2], 7: [196, 20, 2],
   8: [242, 24, 2], 9: [292, 30, 2], 10: [346, 18, 4],
 };

@@ -1,0 +1,47 @@
+.education-main { display: grid; gap: 20px; align-content: start; line-height: 1.75; }
+.edu-hero, .edu-section { min-width: 0; border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 26px; scroll-margin-top: 16px; }
+.edu-hero h1 { margin: 6px 0 12px; font-size: clamp(1.55rem, 3.4vw, 2.35rem); line-height: 1.35; }
+.edu-section h2 { margin: 6px 0 14px; font-size: 1.35rem; line-height: 1.45; }
+.edu-section h3 { margin: 24px 0 10px; font-size: 1.05rem; }
+.edu-kicker { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--accent); margin: 0; }
+.edu-section p:not(.edu-kicker), .edu-hero p:not(.edu-kicker) { color: var(--muted); overflow-wrap: anywhere; }
+.edu-toc, .edu-options { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.edu-toc a, .edu-back { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 12px; text-decoration: none; border: 1px solid var(--border); border-radius: 8px; font-size: .86rem; font-weight: 650; }
+.edu-toc a:hover, .edu-back:hover { background: var(--brand-bg); color: var(--accent); }
+.edu-demo { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,3fr); align-items: center; gap: 24px; }
+.edu-figure { text-align: center; margin: 0; }
+.edu-matrix { display: block; width: min(100%,260px); margin: auto; }
+.edu-caption, .edu-code-ref { font-size: .8rem; color: var(--muted); }
+.edu-code-ref { border-left: 3px solid var(--border); padding-left: 10px; }
+.edu-formula, .edu-example, .edu-pre { background: var(--brand-bg); border-radius: 8px; padding: 14px; overflow-wrap: anywhere; }
+.edu-formula { text-align: center; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: clamp(.82rem, 2vw, 1.05rem); line-height: 2; }
+.edu-pre { overflow-x: auto; white-space: pre; font-size: .85rem; }
+.edu-bits, .edu-payload, .edu-conflict { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; text-align: center; margin: 16px 0; }
+.edu-bits > div, .edu-conflict > div, .edu-payload > span { border-radius: 8px; padding: 10px 5px; border: 1px solid var(--border); background: var(--brand-bg); }
+.edu-bits code, .edu-conflict strong { display: block; font-size: clamp(.76rem,2vw,1.1rem); }
+.edu-bits small, .edu-conflict small, .edu-cost small { display: block; color: var(--muted); font-size: .72rem; }
+.edu-payload { grid-template-columns: minmax(0,1fr) minmax(0,2fr) minmax(0,1fr); font-size: .8rem; }
+.edu-payload > span:nth-child(2) { background: var(--surface); border: 2px dashed var(--accent); }
+.edu-conflict { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.edu-table-wrap { overflow-x: auto; margin: 12px 0; }
+.edu-table { border-collapse: collapse; width: 100%; font-size: .85rem; text-align: left; }
+.edu-table th, .edu-table td { border-bottom: 1px solid var(--border); padding: 10px; vertical-align: top; }
+.edu-table thead { background: var(--brand-bg); }
+.edu-table caption { color: var(--muted); text-align: left; font-size: .8rem; margin: 0 0 8px; }
+.edu-cost { min-width: 1050px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.edu-cost td { text-align: right; }
+.edu-matrix-table { max-width: 420px; text-align: center; }
+.edu-matrix-table td[data-bit="1"] { background: var(--accent); color: var(--surface); font-weight: bold; }
+.edu-bars { display: grid; gap: 10px; max-width: 720px; }
+.edu-bar { display: grid; grid-template-columns: 52px minmax(0,1fr) 100px; align-items: center; gap: 12px; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.edu-bar strong { text-align: right; }
+.edu-track { height: 14px; border-radius: 4px; overflow: hidden; background: var(--brand-bg); }
+.edu-track span { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+.edu-section a:not(.edu-back) { color: var(--accent); overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .education-main { gap: 12px; }
+  .edu-hero, .edu-section { padding: 16px; }
+  .edu-demo { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .edu-bits { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .edu-bar { grid-template-columns: 42px minmax(0,1fr) 86px; gap: 6px; font-size: .78rem; }
+}

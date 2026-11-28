@@ -238,7 +238,8 @@ function multiply(a: number, b: number): number { return a && b ? EXP[LOG[a] + L
 class BinarySystem {
   private readonly rows = new Map<number, Uint32Array>();
   readonly width: number;
-  constructor(readonly variables: number) { this.width = Math.ceil((variables + 1) / 32); }
+  readonly variables: number;
+  constructor(variables: number) { this.variables = variables; this.width = Math.ceil((variables + 1) / 32); }
   row(): Uint32Array { return new Uint32Array(this.width); }
   toggle(row: Uint32Array, index: number) { row[index >>> 5] ^= 1 << (index & 31); }
   add(row: Uint32Array): boolean {

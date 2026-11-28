@@ -6,7 +6,7 @@
 
 - 左上・右上・左下・右下を隠した際のテキストを個別に入力
 - Version 5〜10、レベルL・マスク0固定。入力を正規化・切り詰めしない
-- 各方向をjsQRで2縮尺読み取りし、全入力に一致した候補だけ表示
+- 各方向をZXingで2縮尺読み取りし、全入力に一致した候補だけ表示
 - 全体と各角を隠した状態のプレビュー・PNG保存
 - ブラウザ内で生成・検証。Educationなし
 
@@ -29,7 +29,7 @@ pnpm build
 
 - [情報量が4倍のQRコードを作ろう（reipandada / Qiita）](https://qiita.com/reipandada/items/17496db6ac5f64a5e61a)
 - [4隅QRの参考デモ](https://codepen.io/reipandada/pen/XJRWbNL)
-- [jsQR](https://github.com/cozmo/jsQR)（Apache-2.0）
+- [zxing-wasm](https://github.com/Sec-ant/zxing-wasm)（ZXing-C++、Apache-2.0 / MIT）
 - [アーキテクチャ](docs/ARCHITECTURE.md) / [開発・公開](docs/DEVELOPMENT.md)
 
 [MIT License](LICENSE)。QRコードは株式会社デンソーウェーブの登録商標です。

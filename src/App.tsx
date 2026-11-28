@@ -111,7 +111,7 @@ export default function App() {
             </div>
             {matrix && <p className="details">Version {matrix.version} · {matrix.size} × {matrix.size} · 隠す範囲 {COVER} × {COVER}セル</p>}
             <div aria-live="polite">
-              {result?.status === "success" && <p className="verified">{view === "all" ? "4方向の読み取り一致を確認済み（jsQR・2縮尺）" : "読み取り結果：" + result.decoded[view]}</p>}
+              {result?.status === "success" && <p className="verified">{view === "all" ? "4方向の読み取り一致を確認済み（ZXing・2縮尺）" : "読み取り結果：" + result.decoded[view]}</p>}
             </div>
             <button className="primary" disabled={!matrix} onClick={download}>表示中のPNGを保存</button>
             {saveError && <p className="error" role="alert">{saveError}</p>}

@@ -1,4 +1,4 @@
-import jsQR from "jsqr";
+import { readBarcodes } from "zxing-wasm/reader";
 import { candidates, covered, QUIET, VERSIONS, type Corner, type SymbolMatrix, type Texts, type Version } from "./quad.ts";
 
 export function imageData(matrix: SymbolMatrix, corner: Corner | null, scale = 8) {
@@ -11,26 +11,32 @@ export function imageData(matrix: SymbolMatrix, corner: Corner | null, scale = 8
       for (let x = 0; x < scale; x++, offset += 4) data[offset] = data[offset + 1] = data[offset + 2] = 0;
     }
   }
-  return { data, width, height: width };
+  return { data, width, height: width, colorSpace: "srgb" as const };
 }
-export function decodeCorner(matrix: SymbolMatrix, corner: Corner, scale = 8): string | null {
-  const { data, width, height } = imageData(matrix, corner, scale);
-  return jsQR(data, width, height, { inversionAttempts: "dontInvert" })?.data ?? null;
+export async function decodeCorner(matrix: SymbolMatrix, corner: Corner, scale = 8): Promise<string | null> {
+  const results = (await readBarcodes(imageData(matrix, corner, scale), {
+    formats: ["QRCode"],
+    tryHarder: true,
+    maxNumberOfSymbols: 4,
+    textMode: "Plain",
+  })).filter(result => result.isValid);
+  return results.length === 1 ? results[0].text : null;
 }
 export type GenerationResult =
   | { status: "success"; matrix: SymbolMatrix; decoded: Texts }
   | { status: "error"; message: string };
 
-export function generateQuad(texts: Texts, version?: Version, progress?: (version: Version) => void): GenerationResult {
+export async function generateQuad(texts: Texts, version?: Version, progress?: (version: Version) => void): Promise<GenerationResult> {
   if (texts.some(text => text === "")) return { status: "error", message: "4つすべてのテキストを入力してください。" };
   if (texts.some(text => new TextEncoder().encode(text).length > 120)) return { status: "error", message: "入力が長すぎます（各120 UTF-8バイトまで。実際の容量はさらに小さくなります）。" };
   try {
     for (const v of version ? [version] : VERSIONS) {
       progress?.(v);
       for (const matrix of candidates(texts, v)) {
-        const decoded = [0, 1, 2, 3].map(k => decodeCorner(matrix, k as Corner));
+        const decoded = await Promise.all([0, 1, 2, 3].map(k => decodeCorner(matrix, k as Corner)));
         if (decoded.some((value, k) => value !== texts[k])) continue;
-        if (![0, 1, 2, 3].every(k => decodeCorner(matrix, k as Corner, 5) === texts[k])) continue;
+        const second = await Promise.all([0, 1, 2, 3].map(k => decodeCorner(matrix, k as Corner, 5)));
+        if (second.some((value, k) => value !== texts[k])) continue;
         return { status: "success", matrix, decoded: decoded as unknown as Texts };
       }
     }

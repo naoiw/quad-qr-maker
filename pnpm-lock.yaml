@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      jsqr:
+        specifier: 1.4.0
+        version: 1.4.0
       react:
         specifier: ^19.2.0
         version: 19.3.1
@@ -44,6 +47,9 @@ importers:
         version: 8.3.8(esbuild@0.28.2)
 
 packages:
+
+  jsqr@1.4.0:
+    resolution: {integrity: sha512-dxLob7q65Xg2DvstYkRpkYtmKm2sPJ9oFhrhmudT1dZvNFFTlroai3AWSpLey/w5vMcLBXRgOJsbXpdN9HzU/A==}
 
   '@cacheable/memory@2.2.0':
     resolution: {integrity: sha512-CTLKqLItRCEixEAewD3/j9DB3/o96gpTPD4eJ1v+DGOlxZRZncRQkGYqqnAGCscYd6RNeXfGeiuCphsPtqyIfQ==}
@@ -937,6 +943,8 @@ packages:
     engines: {node: '>=10'}
 
 snapshots:
+
+  jsqr@1.4.0: {}
 
   '@cacheable/memory@2.2.0':
     dependencies:

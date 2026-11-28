@@ -18,5 +18,5 @@ jobs:
       pnpm-version: "9.14.2"
       run-lint: true
       run-typecheck: true
-      run-tests: false
+      run-tests: true
       run-build: true

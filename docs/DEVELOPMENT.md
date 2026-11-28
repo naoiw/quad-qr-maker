@@ -13,15 +13,15 @@ pnpm build
 
 mainを本番とし、短命ブランチからPRを作成します。共通CIはmainへのPRとpushでLint、型チェック、テスト、ビルドを実行します。Dependabotの変更は個別にCIを確認してください。
 
-## 初回GitHub Pages公開
+## GitHub Pages公開
 
 1. Settings → Pages → Build and deployment → Source: GitHub Actionsを選択する。
 2. Protect mainのRulesetでPR必須・shared-check / validate必須・force pushと削除禁止を設定する。
-3. PRをレビューしてmainへマージし、CI成功を確認する。
-4. Actions → Deploy GitHub Pages → Run workflow → mainを手動実行する。
+3. PRのCI成功を確認してmainへマージする。mainへのpushでDeploy GitHub Pagesが自動実行される。
+4. ActionsでmainのCIとデプロイの両方が成功したことを確認する。
 5. https://naoiw.github.io/quad-qr-maker/ で確認する。
 
-初回公開後の自動公開は別途決定します。共通ワークフローが /quad-qr-maker/ のbaseを指定します。
+手動実行も維持します（Actions → Deploy GitHub Pages → Run workflow → main）。mainのCIとデプロイは別ワークフローであり、push後のCI完了を待つ設定ではありません。共通ワークフローが /quad-qr-maker/ のbaseを指定します。
 
 ## 検証
 
